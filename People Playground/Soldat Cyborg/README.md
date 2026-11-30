@@ -189,3 +189,10 @@ zero forward references.
 
 **Tip:** if an EMP ever kills a limb anyway, a **Pink Syringe** revives it
 (heals Health by full InitialHealth).
+
+## Round 13 — regen ×4 experiment (1.0 → 4.0)
+
+Android limbs only: RegenerationSpeed 1.0 → 4.0 on all 14 limbs. Two payload
+patches (the shared private literal + the Head literal); everything else
+untouched. Side effect of the shared literal: OS2 machinery Temperature
+1.0 → 4.0 °C (still far above the −25 °C freezing threshold — harmless).
