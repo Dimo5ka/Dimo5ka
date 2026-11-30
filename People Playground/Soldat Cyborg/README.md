@@ -151,3 +151,17 @@ Mechanics: shared pool values were retargeted to exact-value entries and two
 (zero length change). Two harmless side effects on non-limb fields:
 - OS2 Temperature 14.000166 → 12.0 (ambient temperature of one part, imperceptible)
 - OS12 InitialInaccuracy 0.001 → 0.0 (firearm spread of the built-in gun — slightly *more* accurate)
+
+## Round 11 — clean restart (round 10 reverted; only smooth regeneration)
+
+Round 10's file failed to load ("corrupted") because two retarget targets were
+located later in the stream than the references pointing at them (forward
+references). Round 11 is built from your known-good round-9 base instead, and
+the patcher now enforces backward references only.
+
+**Sole change: Android limbs (OS4) RegenerationSpeed 0.3 → 0.5 — all 14 limbs.**
+- 13× reference retarget to the existing 0.5 pool entry (earlier in stream)
+- 1× literal patch (Head)
+- Everything else — including Vitality, strength, damage multipliers, and all
+  human-limb values — is byte-identical to the file that loaded fine before.
+- 14 edits, 30 bytes changed, size 226,084, zero forward references.
