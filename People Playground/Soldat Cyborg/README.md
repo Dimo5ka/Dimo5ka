@@ -201,3 +201,8 @@ untouched. Side effect of the shared literal: OS2 machinery Temperature
 
 Same two payload patches as round 13; Android limbs only. All 14 limbs now
 regenerate at 16 HP/s.
+
+## Round 15 — regen 16.0 → 64.0
+
+Same two payload patches; Android limbs only. All 14 limbs now regenerate at
+64 HP/s.
