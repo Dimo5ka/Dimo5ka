@@ -223,3 +223,10 @@ actually happens:
 So the practical maximum is ~1,000,000 (full 1M pool refills in ≤1 frame;
 per-frame addition stays far from float32 overflow even on long hitches).
 Set: RegenerationSpeed = 1,000,000 on all 14 Android limbs.
+
+## Rollback — going back to the round-13 state (commit 15005b7)
+
+Per user request for further experiments: `Soldat Cyborg.json` restored to the
+round-13 version (RegenerationSpeed 4.0, Health/InitialHealth 1,000,000).
+The round-16 state (regen 1,000,000) remains available in history at
+commit 95e14a5.
