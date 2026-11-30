@@ -206,3 +206,20 @@ regenerate at 16 HP/s.
 
 Same two payload patches; Android limbs only. All 14 limbs now regenerate at
 64 HP/s.
+
+## Round 16 — regen set to the practical maximum (64 → 1,000,000)
+
+Investigation result: there is NO cap on RegenerationSpeed in the game code
+(used in exactly one line: Health += RegenerationSpeed * deltaTime). What
+actually happens:
+- At LOW values (≤ ~2) with the 1,000,000 HP pool, float32 precision swallows
+  the per-frame addition (float spacing near 1e6 is 0.0625; 1.0/s adds only
+  0.0167/frame) → healing silently STALLS. Verified by exact float32
+  simulation: RS=1 never heals a 50-damage wound; RS=2/4 crawl at the same
+  ulp-limited speed; RS=8/16/64 heal in 6.7/3.3/0.8s.
+- At HIGH values, wounds close within 1-2 frames — nothing is visible, which
+  reads as "regen stopped" but is the opposite.
+
+So the practical maximum is ~1,000,000 (full 1M pool refills in ≤1 frame;
+per-frame addition stays far from float32 overflow even on long hitches).
+Set: RegenerationSpeed = 1,000,000 on all 14 Android limbs.
