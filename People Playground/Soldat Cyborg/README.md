@@ -196,3 +196,8 @@ Android limbs only: RegenerationSpeed 1.0 → 4.0 on all 14 limbs. Two payload
 patches (the shared private literal + the Head literal); everything else
 untouched. Side effect of the shared literal: OS2 machinery Temperature
 1.0 → 4.0 °C (still far above the −25 °C freezing threshold — harmless).
+
+## Round 14 — regen ×4 again (4.0 → 16.0)
+
+Same two payload patches as round 13; Android limbs only. All 14 limbs now
+regenerate at 16 HP/s.
