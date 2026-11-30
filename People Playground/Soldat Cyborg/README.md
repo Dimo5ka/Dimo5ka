@@ -165,3 +165,27 @@ the patcher now enforces backward references only.
 - Everything else — including Vitality, strength, damage multipliers, and all
   human-limb values — is byte-identical to the file that loaded fine before.
 - 14 edits, 30 bytes changed, size 226,084, zero forward references.
+
+## Round 12 — regen ×2 + near-indestructible limbs
+
+Source-code findings (decompiled v1.28): a limb's regeneration only runs while
+`Health > 0` — a "dead" (X) limb can never recover in vanilla; no save field
+changes that. The only attack that still instantly kills an Android limb is an
+EMP (`OnEMPHit → Health = 0` for androids, no immunity check). Everything else
+is already blocked or slower than regen.
+
+**Changes (Android only):**
+- RegenerationSpeed 0.5 → **1.0** on all 14 limbs (×2)
+- Health / InitialHealth 300 → **1,000,000** on all 14 limbs (damage buffer;
+  continuous environmental damage ≤ ~1–2/s can no longer realistically
+  reach zero)
+
+Mechanics: regen refs retargeted to a repurposed *unused* pool entry (private
+1.0 literal; side effect: one OS2 machinery part's PhysicalBehaviour.Temperature
+14.000166 → 1.0 °C — harmless, freezing only starts at −25 °C). Health is a
+payload patch on a pool entry used exclusively by the Android's
+Health/InitialHealth (27 refs). 16 edits, 20 bytes, size 226,084,
+zero forward references.
+
+**Tip:** if an EMP ever kills a limb anyway, a **Pink Syringe** revives it
+(heals Health by full InitialHealth).
